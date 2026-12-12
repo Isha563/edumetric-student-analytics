@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% set title='Edit Student' if student else 'Add Student' %}{% block content %}
+<section class="panel form-panel"><form method="post" class="form-grid">
+<label>Roll number<input name="roll_no" required value="{{ student.roll_no if student else '' }}"></label>
+<label>Full name<input name="name" required value="{{ student.name if student else '' }}"></label>
+<label>Email<input type="email" name="email" value="{{ student.email if student else '' }}"></label>
+<label>Phone<input name="phone" value="{{ student.phone if student else '' }}"></label>
+<label>Course<select name="course_id"><option value="">Select course</option>{% for c in courses %}<option value="{{ c.id }}" {% if student and student.course_id==c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+<label>Department<select name="department_id"><option value="">Select department</option>{% for d in departments %}<option value="{{ d.id }}" {% if student and student.department_id==d.id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label>
+<label>Semester<input type="number" min="1" max="12" name="semester" value="{{ student.semester if student else 1 }}"></label>
+<div class="form-actions"><button class="btn">Save student</button><a class="btn secondary" href="{{ url_for('students') }}">Cancel</a></div>
+</form></section>{% endblock %}

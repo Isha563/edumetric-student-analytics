@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% set title='Project Report' %}{% block content %}
+<section class="panel report"><div class="report-head"><div><span class="eyebrow">EDUMETRIC · PROJECT SUMMARY</span><h2>Student Analytics Report</h2><p>Relational Student Analytics Platform</p></div><button class="btn" onclick="window.print()">Print / Save PDF</button></div>
+<div class="stats"><div class="stat"><span>Students</span><strong>{{ students_count }}</strong></div><div class="stat"><span>Marks entries</span><strong>{{ marks_count }}</strong></div><div class="stat"><span>Attendance entries</span><strong>{{ attendance_count }}</strong></div></div>
+<h3>Academic highlight</h3>{% if top %}<p>Highest aggregate percentage currently recorded: <b>{{ top.name }}</b> ({{ top.roll_no }}) — <b>{{ top.percentage }}%</b>.</p>{% else %}<p>No marks data has been entered yet.</p>{% endif %}
+<h3>Project scope</h3><p>The system supports administration of student profiles, courses, departments, marks, attendance, academic performance analysis, merit ranking and CSV reporting.</p>
+<p class="muted">This report is generated from the records currently stored in the application.</p></section>{% endblock %}

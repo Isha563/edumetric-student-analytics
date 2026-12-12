@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% set title='Department Management' %}{% block content %}
+<section class="panel"><h3>Add department</h3><form method="post" class="inline-form"><input name="name" required placeholder="Department name"><button class="btn">Add department</button></form></section>
+<section class="panel"><h3>Department records</h3><div class="table-wrap"><table><tr><th>ID</th><th>Department</th></tr>{% for d in departments %}<tr><td>{{ d.id }}</td><td>{{ d.name }}</td></tr>{% else %}<tr><td colspan="2">No departments available.</td></tr>{% endfor %}</table></div></section>{% endblock %}
